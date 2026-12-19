@@ -1,0 +1,86 @@
+{
+  "kind": "AutoTemplate",
+  "apiVersion": "v1",
+  "metadata": {
+    "id": "nextrazen-synthetic-ticket-routing",
+    "name": "Classify synthetic support tickets",
+    "description": "Use one managed Azure Logic Apps Choice action to classify a synthetic ticket. Read the typed output and compare confidence cutoffs offline.",
+    "category": ["support", "categorization"],
+    "tags": ["support", "decision"],
+    "author": "Burak Cansizoglu",
+    "source": "community",
+    "featuredConnectors": ["connectionProviders/request"]
+  },
+  "workflow": {
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "triggers": {
+        "Ticket": {
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "message": {"type": "string"}
+              },
+              "required": ["id", "message"]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Choice": {
+          "type": "Decision",
+          "inputs": {
+            "state": "${triggerBody()['message']}",
+            "questions": {
+              "decision": {
+                "type": "choice",
+                "instructions": "Which single team should own this support request? Pick Needs review if the request is unclear or spans several teams.",
+                "criteria": {
+                  "Billing": "Charges, invoices, payments and receipts",
+                  "Account access": "Problems signing in, multi-factor authentication or recovering access",
+                  "Technical support": "Errors or broken features for a user who can access the application",
+                  "Needs review": "Unclear input or multiple distinct issues that need different teams"
+                }
+              }
+            }
+          },
+          "metadata": {"parameterContentTypes": {"state": "text"}},
+          "runAfter": {}
+        },
+        "Return_choice": {
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "id": "${triggerBody()['id']}",
+              "classifierOutput": "${outputs('Choice')['decision']}"
+            }
+          },
+          "metadata": {"parameterContentTypes": {"body": "json"}},
+          "runAfter": {"Choice": ["Succeeded"]}
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "trigger": {
+    "name": "Ticket",
+    "outputs": {
+      "method": "POST",
+      "headers": {"Content-Type": "application/json"},
+      "queries": {},
+      "body": {
+        "id": "invoice-twice",
+        "message": "My last invoice has two monthly charges for the same plan and date. Could someone check the extra charge?"
+      }
+    }
+  },
+  "mocks": {},
+  "connections": {}
+}

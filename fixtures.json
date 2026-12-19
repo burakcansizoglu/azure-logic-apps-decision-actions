@@ -1,0 +1,42 @@
+[
+  {
+    "id": "invoice-twice",
+    "message": "My last invoice has two monthly charges for the same plan and date. Could someone check the extra charge?",
+    "expected": "Billing"
+  },
+  {
+    "id": "cannot-sign-in",
+    "message": "I reset my password and now the verification code never arrives. I cannot get into my account.",
+    "expected": "Account access"
+  },
+  {
+    "id": "export-stalls",
+    "message": "The dashboard loads, but selecting Download CSV leaves the progress indicator spinning forever.",
+    "expected": "Technical support"
+  },
+  {
+    "id": "need-a-person",
+    "message": "Something went wrong again. Can I speak to someone?",
+    "expected": "Needs review"
+  },
+  {
+    "id": "invoice-and-lockout",
+    "message": "I cannot sign in to check an invoice that also appears to show a repeated payment. I need help with both problems.",
+    "expected": "Needs review"
+  },
+  {
+    "id": "quoted-error",
+    "message": "The report screen shows the error 'accounting service timed out' as soon as I click Export.",
+    "expected": "Technical support"
+  },
+  {
+    "id": "receipt-wording",
+    "message": "Where can I get a receipt for the invoice I paid earlier?",
+    "expected": "Billing"
+  },
+  {
+    "id": "access-new-phone",
+    "message": "I lost my old phone and the sign-in still expects me to approve a notification on it.",
+    "expected": "Account access"
+  }
+]
